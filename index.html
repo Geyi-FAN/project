@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Geyi-FAN 的公开项目，涵盖机器人学习、具身智能与学术写作。">
+<title>Projects · Geyi-FAN</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./page.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">Geyi-FAN</a>
+  <nav><button id="lang" lang="en">EN</button><a href="https://github.com/Geyi-FAN">GitHub <svg><use href="#arrow"/></svg></a></nav>
+</header>
+<main>
+<section class="hero">
+  <div><h1>Projects<span>.</span></h1>
+  <p data-en="Robot learning, embodied AI and academic writing tools.">机器人学习、具身智能与学术写作工具</p></div>
+  <div class="art" aria-hidden="true"><canvas width="960" height="600"></canvas></div>
+</section>
+<section>
+  <div class="bar">
+    <h2><span data-en="Repositories">公开项目</span> <small id="count">05</small></h2>
+    <div class="filters" role="group" aria-label="项目分类" data-label="Project categories">
+      <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
+      <button data-filter="robot" aria-pressed="false" data-en="Robotics">机器人</button>
+      <button data-filter="tool" aria-pressed="false" data-en="Tools">工具</button>
+    </div>
+  </div>
+  <div id="list" aria-live="polite">
+    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/SHINE">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></svg>
+      <div><h3>SHINE</h3><p data-en="Research code and evaluations for continuous spoken interaction with robots.">机器人连续语音交互代码与评测资料</p></div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/libero_revision_pipeline">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+      <div><h3>LIBERO Revision Pipeline</h3><p data-en="Generate task interruption and switching demonstrations in LIBERO without resetting the scene.">在 LIBERO 中生成任务中断和切换的示范轨迹，保留场景状态</p></div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/pi0.5_switch">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg>
+      <div><h3>π0.5 Switch</h3><p data-en="Full fine-tuning of π0.5 on Switch616 for robot task switching.">使用 Switch616 数据集对 π0.5 进行全参数微调，训练机器人切换任务</p></div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/Franka_">
+      <svg class="icon" viewBox="0 0 24 24"><circle cx="7" cy="9" r="3"/><path d="m5 12-2 9h9l-3-9M6 6l9-4 3 5-8 3m8-3 1 4m-4 5 1-4 5-1 2 3M2 21h11"/></svg>
+      <div><h3>Franka</h3><p data-en="GELLO teleoperation and LeRobot data collection for the Franka arm.">通过 GELLO 遥操作 Franka 机械臂，使用 LeRobot 采集数据</p></div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+    <a class="row" data-type="tool" href="https://github.com/Geyi-FAN/academic-scientific-writing-skill">
+      <svg class="icon" viewBox="0 0 24 24"><path d="m3 17 14-14q1-1 2 0l2 2q1 1 0 2L7 21l-5 1zM14 6l4 4M13 21h9"/></svg>
+      <div><h3>Academic Scientific Writing Skill</h3><p data-en="Draft, edit and review research papers in computer vision and robotics.">面向计算机视觉和机器人研究的英文论文写作、润色与审阅工具</p></div>
+      <svg class="arrow"><use href="#arrow"/></svg>
+    </a>
+  </div>
+</section>
+</main>
+<footer><span>Geyi-FAN</span><a href="https://github.com/Geyi-FAN/project"><span data-en="Website source">网页源码</span> <svg><use href="#arrow"/></svg></a></footer>
+</body></html>
