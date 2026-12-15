@@ -1,65 +1,76 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Geyi-FAN 的公开项目，涵盖机器人学习、具身智能与学术写作。">
-<title>Projects · Geyi-FAN</title>
-<link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
-<script defer src="./page.js"></script>
-</head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evidence · Talk2Switch · SHINE / E1</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rollout.css"><link rel="stylesheet" href="proof.css"><link rel="icon" href="data:,"></head>
 <body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-</svg>
-<header>
-  <a class="brand" href="./"><img src="./mark.svg" width="32" height="32" alt="">Geyi-FAN</a>
-  <nav><button id="lang" lang="en">EN</button><a href="https://github.com/Geyi-FAN">GitHub <svg><use href="#arrow"/></svg></a></nav>
-</header>
-<main>
-<section class="hero">
-  <div><h1>Projects<span>.</span></h1>
-  <p data-en="Robot learning, embodied AI and academic writing tools.">机器人学习、具身智能与学术写作工具</p></div>
-  <div class="art" aria-hidden="true"><canvas width="960" height="600"></canvas></div>
+<header><div class="wrap bar"><a href="#top" class="brand"><svg id="sun" viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"></svg>SHINE</a>
+<span class="rule"></span><span class="lab mono">REAL ROBOT &nbsp;/&nbsp; E1</span>
+<nav><a href="#top" data-en="Replay">任务回放</a><a href="#switchproof" data-en="Switch">修订</a><a href="#harness" data-en="Agents">角色</a><a href="#sense" data-en="Perception">机器人视角</a><a href="#memory" data-en="Memory">场景记忆</a><a href="#trace" data-en="Evidence">执行证据</a></nav>
+<button id="lang">EN</button></div></header>
+<main class="wrap" id="top">
+<div class="lead"><div><div class="eyebrow"><i></i> E1 &nbsp; / &nbsp; EVIDENCE REPLAY</div>
+<h1>Talk2<em>Switch</em></h1></div>
+<div class="intro"><h2 data-en="A new goal, mid-grasp.">橙子还在手里，目标换成了蓝碗。</h2><p data-en="The arm returns the orange before moving the bowl to the plate.">一句语音打断搬运。机械臂先放回橙子，再把蓝碗放到盘子上。</p></div>
+<button class="jump" data-t="21.7"><span data-icon="forward"></span><span data-en="Replay the switch">看改口瞬间</span></button></div>
+<section class="theatre" id="stage">
+<div class="director"><div class="left">
+<div class="screen" id="screen">
+<video id="film" preload="auto" playsinline poster="media/start.jpg" src="media/sony.mp4"></video>
+<canvas id="large" width="1280" height="720" hidden></canvas>
+<div id="markup"><svg id="arrowpath" viewBox="0 0 960 540"><path id="direction" fill="none" stroke="#ffe6a7" stroke-width="3.5" stroke-dasharray="9 9"/></svg>
+<div class="pin" id="pinOrange"><b></b></div><div class="pin cyan right" id="pinBowl"><b></b></div><div class="pin refpoint" id="target"><b></b></div></div>
+<div id="hud"></div><div id="viewdock"><button data-cam="0" class="on">Sony</button><button data-cam="1" data-en="Scene">主视角</button><button data-cam="2" data-en="Wrist">腕部</button><button data-cam="3" data-en="Depth">深度</button><button data-cam="4">3D</button></div>
+<div class="camera"><span class="white"></span><span id="viewname">SONY α6400</span></div>
+<button id="restore" hidden><span data-icon="back"></span><span data-en="Back to Sony">返回现场</span></button>
+<button id="bigplay" aria-label="Play" data-icon="play"></button>
+<div id="cc" hidden></div>
+</div>
+<div class="transport">
+<div class="line"><div class="track"><div id="elapsed"></div></div><div id="marks"></div><input type="range" min="0" max="56" value="0" step=".01" id="time" aria-label="Time"><output id="hover" hidden></output></div>
+<div class="controls">
+<button id="prior" title="Previous phase" aria-label="Previous phase">❮</button><button id="play" aria-label="Play / Pause" data-icon="play"></button>
+<button id="after" title="Next phase" aria-label="Next phase">❯</button><button id="replay" aria-label="Replay" data-icon="again"></button><div class="num"><b id="clock">00:00</b><span> / 00:56</span></div>
+<div id="speeds"><button data-rate=".5">0.5×</button><button data-rate="1" class="on">1×</button><button data-rate="2">2×</button></div><span class="spacer"></span><button id="markswitch" class="on" title="Show / hide annotations" aria-label="Toggle annotations"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="2"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/></svg></button><button hidden id="rate">1×</button><button id="sound" aria-label="Mute" data-icon="audio"></button><button id="captions" aria-label="Subtitles">CC</button><button id="full" aria-label="Full screen" data-icon="full"></button>
+</div></div></div>
+<div class="phasebox"><div id="phases"></div><div id="phasekey"></div></div>
+<div id="stream"></div></div>
+<div class="dash">
+<section class="deck" id="task"><div class="decktop"><h3 data-en="Task manager">任务管理</h3><span id="version"></span></div><div id="taskline"></div><a href="#switchproof" id="cutline" hidden></a></section>
+<section class="deck" id="inp"><div class="decktop"><h3 data-en="VLA input">策略输入</h3><span id="callno"></span></div><div id="inputline"></div></section>
+<section class="deck" id="scene"><div class="decktop"><h3 data-en="Scene memory">场景记忆</h3><span id="revision"></span></div><div id="sceneline"></div></section>
+<section class="deck" id="rules"><div class="decktop"><h3 data-en="Revision contract">修订约束</h3><span id="score"></span></div><div id="checks"></div></section>
+</div></section>
+<p class="sub attribution" data-en="Real recording  ·  Sony annotations and 3D positions were reconstructed offline. The five subgoals ran from a fixed template, with one manual advance after the orange was released.">真机实录 · Sony 标记与三维位置由离线重建得到。五个子目标来自固定模板，放回橙子后有一次人工推进。</p>
+<section id="switchproof"></section><section id="harness"><div class="sectionTitle"><h2 data-en="Four roles, one timeline">四个角色的决策过程</h2><span class="sub" data-en="Select a role for its inputs and outputs. The roles organize the evidence. No four-agent LLM pipeline ran live.">选中角色查看输入与输出。四个角色用于整理证据，本次没有四个独立 Agent 在线运行。</span></div><div id="actors"></div></section><section id="proofdetail"></section><section id="detail"><div class="sectionTitle"><h2 data-en="Inside the rollout">执行细节</h2><span class="sub" data-en="Follow the playhead or choose a subgoal.">随播放同步，也可点击子目标跳转。</span></div>
+<aside>
+<div class="tabs"><button data-tab="plan" data-en="Subgoals">子目标</button><button data-tab="roles" data-en="Four roles">四个角色</button><button data-tab="policy" data-en="Policy inputs">策略输入</button></div>
+<div id="plan" class="pane"><div id="talk"></div><div class="split"><span class="mono">SUBGOALS</span><span class="mono" id="stepidx"></span></div><div id="steps"></div></div>
+<div id="roles" class="pane" hidden><div id="roleRow"></div><div id="roleText"></div></div>
+<div id="policy" class="pane" hidden><div id="policyText"></div></div>
+</aside></section>
+<div id="mini" hidden><button id="miniplay" data-icon="play" aria-label="Play / Pause"></button><span id="minitime" class="num"></span><input type="range" min="0" max="56" value="0" step=".01" aria-label="Time" id="miniseek"><span id="minitext"></span><a href="#top" data-icon="up" aria-label="Top"></a></div>
+<section id="sense">
+<div class="sectionTitle"><h2 data-en="Robot perception">机器人视角</h2><span class="mono" id="sensorstamp"></span><span class="spacer"></span><span class="sub" data-en="Choose a view to expand it. Drag the cloud to rotate.">点画面切换主视图，拖动点云可旋转</span></div>
+<div class="views">
+<button data-view="1"><canvas id="rgb" width="640" height="360"></canvas><span><b data-en="Scene">主视角</b>RGB · 15 Hz</span></button>
+<button data-view="2"><canvas id="wrist" width="640" height="360"></canvas><span><b data-en="Wrist">腕部视角</b>RGB · 15 Hz</span></button>
+<button data-view="3"><canvas id="depth" width="640" height="360"></canvas><span><b data-en="Depth">连续深度</b><i class="scale"></i>7.5 Hz</span></button>
+<button data-view="4"><canvas id="cloud" width="640" height="360"></canvas><span><b data-en="Point cloud">彩色点云</b>3D · RGB-D</span></button>
+</div>
+<video id="tracks" muted playsinline preload="auto" src="media/rgbd.mp4" hidden></video>
+<p class="sub" id="sensorNote" data-en="Offline RGB-D projection. Red is near (0.3 m), blue is far (1.3 m). Black indicates missing depth. Robot views hold their last frame after 51.6 s.">深度离线对齐至彩色画面，红近（0.3 m）、蓝远（1.3 m），黑色表示无深度。51.6 秒后机器人视角停在末帧。</p></section>
+<section id="memory">
+<div class="sectionTitle"><h2 data-en="Scene memory">场景记忆</h2><span class="mono tag" data-en="OFFLINE RECONSTRUCTION">离线重建</span><span class="spacer"></span><div id="obj"><button data-obj="orange" data-en="Orange">橙子</button><button data-obj="bowl" data-en="Bowl">蓝碗</button></div></div>
+<div class="memgrid" id="memgrid"></div>
+<div id="meminfo"></div><p class="sub" data-en="Qwen3.8-Max locates the visible surface in each keyframe. XYZ is estimated from depth in the scene camera frame, in metres. This replay does not establish exact placement error or online memory access.">Qwen3.8-Max 离线定位可见表面，深度反投影得到主相机坐标 XYZ（米）。这些点不能证明精确归位误差，也没有作为在线策略输入。</p>
+<details id="memdetail"><summary data-en="Browse all 23 memory snapshots">逐帧查看 23 份记忆快照</summary><div id="memreview"></div></details>
 </section>
-<section>
-  <div class="bar">
-    <h2><span data-en="Repositories">公开项目</span> <small id="count">05</small></h2>
-    <div class="filters" role="group" aria-label="项目分类" data-label="Project categories">
-      <button data-filter="all" aria-pressed="true" data-en="All">全部</button>
-      <button data-filter="robot" aria-pressed="false" data-en="Robotics">机器人</button>
-      <button data-filter="tool" aria-pressed="false" data-en="Tools">工具</button>
-    </div>
-  </div>
-  <div id="list" aria-live="polite">
-    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/SHINE">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-12v14m4-9v4"/></svg>
-      <div><h3>SHINE</h3><p data-en="Research code and evaluations for continuous spoken interaction with robots.">机器人连续语音交互代码与评测资料</p></div>
-      <svg class="arrow"><use href="#arrow"/></svg>
-    </a>
-    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/libero_revision_pipeline">
-      <svg class="icon" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-      <div><h3>LIBERO Revision Pipeline</h3><p data-en="Generate task interruption and switching demonstrations in LIBERO without resetting the scene.">在 LIBERO 中生成任务中断和切换的示范轨迹，保留场景状态</p></div>
-      <svg class="arrow"><use href="#arrow"/></svg>
-    </a>
-    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/pi0.5_switch">
-      <svg class="icon" viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg>
-      <div><h3>π0.5 Switch</h3><p data-en="Full fine-tuning of π0.5 on Switch616 for robot task switching.">使用 Switch616 数据集对 π0.5 进行全参数微调，训练机器人切换任务</p></div>
-      <svg class="arrow"><use href="#arrow"/></svg>
-    </a>
-    <a class="row" data-type="robot" href="https://github.com/Geyi-FAN/Franka_">
-      <svg class="icon" viewBox="0 0 24 24"><circle cx="7" cy="9" r="3"/><path d="m5 12-2 9h9l-3-9M6 6l9-4 3 5-8 3m8-3 1 4m-4 5 1-4 5-1 2 3M2 21h11"/></svg>
-      <div><h3>Franka</h3><p data-en="GELLO teleoperation and LeRobot data collection for the Franka arm.">通过 GELLO 遥操作 Franka 机械臂，使用 LeRobot 采集数据</p></div>
-      <svg class="arrow"><use href="#arrow"/></svg>
-    </a>
-    <a class="row" data-type="tool" href="https://github.com/Geyi-FAN/academic-scientific-writing-skill">
-      <svg class="icon" viewBox="0 0 24 24"><path d="m3 17 14-14q1-1 2 0l2 2q1 1 0 2L7 21l-5 1zM14 6l4 4M13 21h9"/></svg>
-      <div><h3>Academic Scientific Writing Skill</h3><p data-en="Draft, edit and review research papers in computer vision and robotics.">面向计算机视觉和机器人研究的英文论文写作、润色与审阅工具</p></div>
-      <svg class="arrow"><use href="#arrow"/></svg>
-    </a>
-  </div>
+<section id="trace">
+<div class="sectionTitle"><h2 data-en="Execution evidence">执行证据</h2><span class="mono tag">E1 · STEP 4000</span><span class="spacer"></span><span class="sub" data-en="Select any point to seek">点击曲线定位到对应画面</span></div>
+<div class="chartcard"><div id="reads"></div><div class="graph"><svg id="graph" viewBox="0 0 1100 165" preserveAspectRatio="none"></svg><div id="cursor"></div></div><div id="legend"></div></div>
+<div class="sectionTitle"><h2 data-en="The switch, step by step">切换过程</h2><span class="spacer"></span><span class="sub" data-en="Video time · select a row to replay">按视频时间排列，点选事件可回看</span></div>
+<div id="logs"></div>
+<details><summary data-en="Recording details & limitations">录制信息与证据边界</summary><div id="notes"></div></details>
 </section>
+<footer><b>SHINE</b> <span class="mono">E1 &nbsp;·&nbsp; 2026–12–15 &nbsp; / &nbsp; 00:16:13</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
 </main>
-<footer><span>Geyi-FAN</span><a href="https://github.com/Geyi-FAN/project"><span data-en="Website source">网页源码</span> <svg><use href="#arrow"/></svg></a></footer>
+<script src="data.js"></script><script src="path.js"></script><script src="proof-data.js"></script><script src="proof.js"></script><script src="app.js"></script><script src="rollout.js"></script><script async src="media/clouds.js" onload="startCloud()"></script>
 </body></html>
