@@ -1,0 +1,16 @@
+nav a.logo img{width:116px;height:auto}
+nav a.logo:is(:hover,:focus-visible) img{transform:scale(1.035)}
+.pitch h1.brand{margin:0;display:block;line-height:0}
+.pitch h1.brand img{width:min(305px,76%);height:auto}
+.pitch .brand:hover img{transform:translateY(-2px) scale(1.012)}
+.pitch .subtitle{font-size:clamp(22px,2.05vw,29px);line-height:1.24;margin:20px 0 17px}
+.benchBrand img{width:min(370px,100%);height:auto}
+.benchBrand:hover img{transform:translateY(-2px)}
+.benchBrand small{margin-top:10px;text-align:center}
+@media(max-width:850px){nav a.logo img{width:99px}.pitch h1.brand img{width:min(64vw,275px)}.pitch .subtitle{font-size:clamp(20px,4vw,25px)}.benchBrand img{width:min(76vw,310px)}.benchBrand small{text-align:left}}
+.shine-fx{position:fixed;pointer-events:none;z-index:2147483600;will-change:transform,opacity}
+.shine-fx.ring{width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--hue)}
+.shine-fx.glimmer{width:var(--size);height:var(--size);background:var(--hue);clip-path:polygon(50% 0,61% 33%,69% 40%,100% 50%,69% 60%,61% 67%,50% 100%,39% 67%,31% 60%,0 50%,31% 40%,39% 33%)}
+.shine-fx.sonic{background:var(--hue);height:var(--size);width:3px;border-radius:6px}
+.benchBrand>div{width:min(100%,370px)}
+.benchBrand>div img{width:100%}

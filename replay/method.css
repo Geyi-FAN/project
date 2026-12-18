@@ -1,0 +1,57 @@
+#method{background:white;--ep:#6740c7;--edge:#e6e2ef;--ink:#221c37;--dim:#686279;--pale:#f5f2fc;--mono:ui-monospace,Menlo,monospace}
+#method .e-intro{color:var(--dim);max-width:88ch;font-size:18px;line-height:1.58}
+.paper-panel{margin:25px 0 0;scroll-margin-top:15px}
+.paper-panel button,#method dialog button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer}
+.paper-panel>button{display:block;width:100%;cursor:zoom-in}
+.paper-panel img{display:block;width:100%;height:auto}
+.paper-panel figcaption,#e-full>div,.e-dialogbar,.e-heading,#e-options,#e-headline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.paper-panel figcaption{margin-top:9px;color:var(--dim);font-size:14px}
+.paper-panel figcaption b{color:var(--ink)}
+.paper-panel figcaption button,#e-full a{font-size:14px;color:var(--ep);font-weight:600;text-decoration:none}
+#method dialog{border:0;box-shadow:0 20px 90px #1a0b4f3d;width:min(96vw,1900px);padding:20px;background:white;border-radius:18px;color:var(--ink)}
+#method dialog::backdrop{background:#16132ac9;backdrop-filter:blur(4px)}
+#e-full>div,.e-dialogbar{margin:0 0 12px}
+#e-full strong{margin-right:auto}
+#method dialog button[aria-label^=Close]{font:25px/34px Arial;width:34px;border-radius:50%;background:var(--pale)}
+#e-full img{width:100%;max-height:80vh;object-fit:contain}
+
+#method dialog button{position:static;height:auto}
+#method #rollout{background:transparent;color:var(--ink);padding:0;margin:clamp(36px,5vw,60px) auto 0}
+#trace{display:block;scroll-margin-top:10px}
+@media(max-width:650px){#method .e-intro{font-size:16px}.paper-panel figcaption,.paper-panel figcaption button{font-size:12px}#e-full strong{font-size:12px}#e-full a{font-size:12px;flex:none}}
+
+.harness-heading{margin:clamp(40px,5vw,64px) 0 13px}
+.harness-heading span{color:var(--ep);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.harness-heading h3{font-size:clamp(25px,3vw,37px);letter-spacing:-.045em;margin:7px 0 0;line-height:1.15}
+#method .paper-panel>button{position:relative;transition:transform .22s ease-out}
+#method .paper-panel>button:active{scale:.99}
+#method .paper-panel img{background:white}
+#e-full{transform-origin:var(--click-x,50%) var(--click-y,50%)}
+@media(prefers-reduced-motion:no-preference){
+ #e-full[open]{animation:open-figure .32s var(--ease)}
+ #e-full[open]::backdrop{animation:shade-figure .26s ease-out}
+ @keyframes open-figure{from{opacity:.15;transform:scale(.78)}}
+ @keyframes shade-figure{from{opacity:0}}
+}
+
+/* The two executions share navigation, but each retains its own clock. */
+.replay-modes{display:flex;gap:5px;border-bottom:1px solid var(--edge);margin-bottom:22px}
+.replay-modes button{background:transparent;color:var(--dim);border:0;display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:640;padding:11px 18px;position:relative}
+.replay-modes svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.replay-modes button[aria-pressed=true],.replay-modes button:hover{color:var(--ep)}
+.replay-modes button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:currentColor;border-radius:3px}
+#rollout .replay-pair>[hidden]{display:none}
+#rollout .replay-pair>div{scroll-margin-top:78px;min-width:0}
+@media(max-width:520px){.replay-modes{gap:0}.replay-modes button{justify-content:center;font-size:13px;flex:auto;gap:5px;padding:10px 3px}.replay-modes svg{width:16px}}
+@media(max-width:360px){.replay-modes svg{display:none}}
+
+/* Trace just inside the printed frame. Keep the panel title and every internal label. */
+#method{--pipeline-cut:polygon(1.84% 7.78%,2.1% 7.78%,2.1% 1%,16.8% 1%,16.8% 7.78%,99.05% 7.78%,99.05% 97.18%,1.84% 97.18%)}
+#method #construction>button,#method #e-full .paper-sheet{
+ display:block;overflow:hidden;margin:0;background:#fff;border-radius:clamp(8px,1.2vw,16px)
+}
+#method #construction>button{box-shadow:0 8px 32px -20px #270e5e55}
+#method #construction img,#e-full[data-panel="construction"] img{clip-path:var(--pipeline-cut)}
+#method #e-full .paper-sheet img{display:block;max-height:none;height:auto}
+#method #harness>button{border-radius:10px;overflow:hidden}
+

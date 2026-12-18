@@ -1,76 +1,464 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evidence · Talk2Switch · SHINE / E1</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rollout.css"><link rel="stylesheet" href="proof.css"><link rel="icon" href="data:,"></head>
-<body>
-<header><div class="wrap bar"><a href="#top" class="brand"><svg id="sun" viewBox="0 0 40 40" width="33" height="33" aria-hidden="true"></svg>SHINE</a>
-<span class="rule"></span><span class="lab mono">REAL ROBOT &nbsp;/&nbsp; E1</span>
-<nav><a href="#top" data-en="Replay">任务回放</a><a href="#switchproof" data-en="Switch">修订</a><a href="#harness" data-en="Agents">角色</a><a href="#sense" data-en="Perception">机器人视角</a><a href="#memory" data-en="Memory">场景记忆</a><a href="#trace" data-en="Evidence">执行证据</a></nav>
-<button id="lang">EN</button></div></header>
-<main class="wrap" id="top">
-<div class="lead"><div><div class="eyebrow"><i></i> E1 &nbsp; / &nbsp; EVIDENCE REPLAY</div>
-<h1>Talk2<em>Switch</em></h1></div>
-<div class="intro"><h2 data-en="A new goal, mid-grasp.">橙子还在手里，目标换成了蓝碗。</h2><p data-en="The arm returns the orange before moving the bowl to the plate.">一句语音打断搬运。机械臂先放回橙子，再把蓝碗放到盘子上。</p></div>
-<button class="jump" data-t="21.7"><span data-icon="forward"></span><span data-en="Replay the switch">看改口瞬间</span></button></div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try { if (localStorage.getItem('shine-theme')==='dark') document.documentElement.dataset.mode='dark' } catch {}
+</script>
+<title>Speak, Plan, Switch · SHINE</title>
+<meta name="description" content="Explore Talk2Switch and SHINE through real robot demonstrations of spoken requests, mid-task revisions and visual question answering.">
+<link rel="icon" href="brand/shine-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="act.css">
+<link rel="stylesheet" href="demo-tabs.css">
+<link rel="stylesheet" href="goal-switch/tour.css">
+<link rel="stylesheet" href="audio-switch/audio.css">
+<link rel="stylesheet" href="brand/brand.css">
+<link rel="stylesheet" href="replay/method.css">
+<link rel="stylesheet" href="results/results.css">
+<link rel="stylesheet" href="real-robot/real.css">
+<script defer src="results/results.js"></script>
+<link rel="stylesheet" href="brand/cover.css">
+<link rel="stylesheet" href="brand/night.css">
+<link rel="stylesheet" href="videos/intro/player.css">
+<script defer src="brand/cover.js"></script>
+</head>
+<body data-feedback="glimmer">
+<nav><div class="w">
+<a class="logo" href="#top"><img src="brand/shine.svg" width="118" height="29" alt="SHINE"></a>
+<button class="menu" aria-expanded="false" aria-controls="sections">Menu</button>
+<div id="sections" class="links"><a href="#video">Video</a><a href="#demos">Demos</a><a href="#benchmark">Benchmark</a><a href="#method">Method</a><a href="#results">Results</a><a href="#real-robot">Real Robot</a><a href="#abstract">Abstract</a></div>
+<button id="appearance" type="button" aria-label="Night mode" aria-pressed="false" title="Night mode">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.3 9.3 0 0 1 10 3 9.3 9.3 0 1 0 21 14Z"/></svg>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+</button>
+</div></nav>
+<header id="top">
+<div class="w intro">
+<div class="pitch">
+<h1 class="brand"><img class="logo-light" src="brand/shine-hero.svg" width="592" height="247" alt="SHINE — Speak, Plan, Switch"><img class="logo-dark" src="brand/shine-hero-dark.svg" width="592" height="247" alt="SHINE — Speak, Plan, Switch"></h1>
+<p class="subtitle">A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent</p>
+<p class="hero-claim">Change the task <em>mid-grasp.</em><br>SHINE replans from the current scene.</p>
+<div class="byline">
+  <div class="authors"><span>Geyi Fan<sup>1,*</sup></span><span>Yuji Wang<sup>1,*</sup></span><span>Yi Su<sup>1</sup></span><span>Tong Zhang<sup>1</sup></span><span>Shilin Ma<sup>1</sup></span><span>Mu Lin<sup>1</sup></span><span>Peilang Zou<sup>1</sup></span><span>Yansong Tang<sup>1,†</sup></span></div>
+  <div class="affil-bar"><span class="affil"><img class="thu-logo" src="brand/tsinghua.svg" width="22" height="22" alt="Tsinghua University"><sup>1</sup>Tsinghua University</span><span class="author-notes"><span><sup>*</sup>Equal contribution</span><span><sup>†</sup>Corresponding author</span></span></div>
+</div>
+<div class="resources">
+
+<span class="unavailable" title="Code will be released upon acceptance" aria-label="Code will be released upon acceptance">&lt;/&gt; &nbsp; Code</span>
+<a href="#video"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8z"/></svg>Video</a>
+
+</div>
+</div>
+<div class="showreel" data-tilt>
+  <div class="reel-frame">
+    <video id="teaser" playsinline muted loop preload="none" src="videos/featured/multi-turn.mp4" poster="videos/featured/multi-turn.jpg" aria-label="Multi-turn real robot demonstration"></video>
+    <button class="reel-toggle" aria-label="Play preview"><span aria-hidden="true"></span></button>
+    <button class="reel-sound" aria-label="Unmute preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path d="m16 9 6 6m0-6-6 6"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+  </div>
+  <input id="reel-time" type="range" aria-label="Preview position" min="0" max="1000" value="0">
+<div class="overviewChart">
+<div class="key"><span>Success rate (%)</span><span><i></i>Baseline</span><span><i></i>SHINE</span></div>
+<div id="coreBars"></div>
+<p id="chartNote" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<a class="scroll-hint" href="#video" aria-label="Scroll to project video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</header>
+<section id="video" class="w">
+<div class="movieHead">
+  <h2>Project video</h2>
+  <details class="film-index">
+    <summary><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h1m4 0h9M3 10h1m4 0h9M3 15h1m4 0h9"/></svg>Chapters</summary>
+    <div class="film-list" role="group" aria-label="All video chapters"></div>
+  </details>
+  <div class="eyebrow"><span class="film-clock"><span>00:00</span> / 03:26</span><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+</div>
+<div class="showcase" data-feedback="ring">
+  <div class="film">
+    <video id="overview" controls playsinline preload="metadata" src="videos/intro/SHINE-Rev6.mp4" poster="videos/intro/poster.jpg" aria-label="SHINE project video, Speak, Plan, Switch"></video>
+    <button class="cover" hidden aria-label="Play project video"><span class="play"></span></button>
+  </div>
+  <div class="film-wave">
+    <div class="film-bars" aria-hidden="true"></div>
+    <input type="range" aria-label="Seek through project video" min="0" max="206.44" step="0.01" value="0">
+    <div class="film-preview" aria-hidden="true"><div></div><strong></strong></div>
+  </div>
+  <div id="chapters" role="group" aria-label="Project video sections"></div>
+</div>
+<p class="summary"><b>What happens when you change your mind mid-task?</b> SHINE uses time-indexed scene memory to recover earlier object positions, revise the plan and guide a vision-language-action model from the current state.</p>
+</section>
+<section class="band alt" id="demos"><div class="w">
+<h2>Featured demos</h2>
+<p class="lede">Explore how SHINE follows a command, revises an ongoing task or answers a question.</p>
+<div id="featured"></div>
+
+</div></section>
+
+<section class="band" id="benchmark"><div class="w">
+<div class="bench-overview">
+  <div class="bench-identity">
+    <h2><span>01 &nbsp; / &nbsp; Benchmark</span><img src="brand/talk2switch-full.svg" width="987" height="146" alt="Talk2Switch"></h2>
+    <p>How should a robot respond when a user changes the plan?</p>
+    <div class="bench-glyphs" aria-hidden="true"></div>
+  </div>
+  <div class="bench-entries">
+    <a class="bench-entry" href="#goal-switch">
+      <strong>LIBERO-Goal-Switch</strong>
+      <span class="bench-question">Can the robot switch goals and still satisfy the new constraints?</span>
+      <span class="bench-numbers"><span><b>1,540</b> episodes</span><span>6 revision categories</span></span>
+      <span class="bench-stack" aria-hidden="true"><img src="goal-switch/fig3/stage-3.png" alt=""><img src="goal-switch/fig3/stage-0.png" alt=""></span>
+    </a>
+    <a class="bench-entry audio-entry" href="#audio-switch" data-feedback="sonic">
+      <strong>Audio-Switch</strong>
+      <span class="bench-question">Can the robot tell when and how to act on a spoken request?</span>
+      <span class="bench-numbers"><span><b>370</b> spoken cases</span><span>8 interaction types</span></span>
+      <span class="bench-wave" aria-hidden="true"></span>
+    </a>
+  </div>
+</div>
+
+<div class="sub3" id="goal-switch" data-libero-tour></div>
+
+<div class="sub3" id="audio-switch">
+  <div class="as-heading"><h3>Audio-Switch</h3><a href="audio-switch/figure4.png" target="_blank" rel="noopener">Full figure ↗</a></div>
+  <p>Each spoken request plays at a specific moment in the task or dialogue.</p>
+  <section class="overview" aria-label="Audio-Switch overview">
+    <section class="pie-column" aria-labelledby="as-chart-title">
+      <h4 id="as-chart-title">Audio characteristics</h4>
+      <button class="part pie" data-title="Audio characteristics">
+        <img src="audio-switch/crops/characteristics.png" alt="280 task-driven cases across seven interaction types, with variations in speakers, noise, emotion and overlapping speech." width="1314" height="1314">
+        <!-- Outer-ring paths from Figure 4, in the same pixel coordinates as the cropped chart. -->
+        <svg viewBox="0 0 1314 1314" aria-hidden="true" focusable="false">
+          <polygon data-case="execution" points="659.4,-3.0 691.1,-3.0 726.3,15.5 758.0,19.1 789.7,26.2 821.3,33.3 853.1,43.9 881.2,54.6 912.9,65.3 941.1,79.5 972.7,97.3 997.4,115.0 1025.6,132.8 1050.2,150.6 1074.8,171.9 1099.5,196.8 1124.2,221.6 965.7,363.8 951.6,346.0 934.0,331.8 919.9,317.6 902.4,303.4 884.8,292.7 867.2,282.1 846.1,271.4 828.4,260.7 807.3,253.6 786.2,246.5 765.0,239.4 743.9,235.9 722.8,228.7 701.7,228.7 680.5,225.2 659.4,225.2"/>
+          <polygon data-case="pause" points="1124.2,224.4 1145.4,249.2 1166.7,277.6 1184.4,302.4 1202.1,334.3 1216.2,362.7 1233.9,394.6 1244.6,426.5 1255.2,458.4 1265.8,490.3 1272.9,525.8 1276.4,557.7 1280.0,593.1 1283.5,625.0 1283.5,660.5 1280.0,692.4 1276.4,727.8 1272.9,759.8 1265.8,795.2 1060.4,742.0 1063.9,720.8 1067.5,699.5 1071.0,678.2 1071.0,653.4 1071.0,632.1 1071.0,607.3 1067.5,586.0 1063.9,564.8 1060.4,543.5 1053.3,522.2 1046.2,501.0 1035.6,479.7 1028.5,458.4 1017.9,437.1 1003.7,419.4 993.1,401.7 979.0,384.0 964.8,366.2"/>
+          <polygon data-case="revision" points="1270.2,796.0 1259.5,828.3 1248.9,860.5 1238.2,889.2 1224.0,921.5 1209.7,950.2 1191.9,978.8 1174.2,1007.6 1152.8,1032.7 1135.0,1057.8 1110.1,1082.8 1088.8,1104.4 1063.9,1129.5 1039.0,1147.5 1010.6,1169.0 982.2,1186.9 871.9,1000.4 889.7,989.6 907.5,975.2 925.3,964.5 943.0,950.2 957.3,932.3 971.5,917.9 985.7,900.0 1000.0,882.0 1010.6,864.1 1021.3,846.1 1031.9,824.7 1042.6,806.7 1049.7,785.2 1056.8,763.7 1063.9,742.1"/>
+          <polygon data-case="reference" points="978.1,1184.8 949.6,1198.9 921.1,1213.1 889.0,1227.2 860.5,1237.8 828.4,1248.5 796.4,1255.6 764.3,1262.6 732.3,1269.7 696.6,1273.2 664.5,1273.2 632.5,1273.2 600.4,1269.7 564.7,1266.2 532.6,1262.6 500.6,1255.6 468.6,1244.9 436.5,1234.3 408.0,1223.7 375.9,1209.5 347.4,1195.4 450.8,1008.1 472.1,1018.7 489.9,1029.3 511.3,1036.4 532.6,1043.5 554.0,1050.5 575.4,1054.1 596.8,1057.6 618.2,1061.1 639.6,1061.1 661.0,1061.1 682.4,1061.1 703.7,1057.6 725.1,1054.1 746.5,1050.5 767.9,1043.5 789.3,1039.9 810.6,1029.3 828.4,1022.3 849.8,1011.7 867.6,1001.1"/>
+          <polygon data-case="clarify" points="349.8,1193.5 321.2,1175.8 292.5,1158.0 263.9,1136.7 238.9,1111.8 213.8,1090.5 188.8,1065.6 167.3,1040.7 145.8,1012.3 124.3,983.8 106.4,955.4 92.1,923.4 77.8,891.4 63.5,859.4 52.7,827.4 42.0,795.4 249.6,742.1 256.7,763.4 263.9,788.3 274.6,806.1 281.8,827.4 292.5,848.8 306.8,866.5 317.6,887.9 331.9,905.6 346.2,923.4 364.2,937.6 378.5,955.4 396.4,969.6 414.2,983.8 435.7,994.5 453.6,1005.1"/>
+          <polygon data-case="deferred" points="46.5,795.2 39.4,759.9 35.8,728.1 32.3,692.8 28.7,661.0 28.7,625.6 32.3,590.3 35.8,558.5 39.4,523.1 46.5,491.3 57.1,459.5 67.8,427.7 82.0,395.9 96.2,364.1 110.4,332.3 128.1,304.0 149.4,275.7 167.2,250.9 334.1,381.7 319.9,399.4 309.2,420.6 295.0,438.3 284.4,459.5 277.3,480.7 266.6,498.3 259.5,519.5 256.0,544.3 248.9,565.6 245.3,586.8 241.8,608.0 241.8,632.7 241.8,653.9 241.8,675.1 245.3,699.8 248.9,721.0 252.4,742.2"/>
+          <polygon data-case="non-command" points="168.1,246.0 189.5,221.2 214.4,196.3 239.3,171.5 264.2,150.2 289.2,132.5 317.7,114.7 342.6,97.0 374.6,79.3 403.1,65.1 435.2,54.5 463.7,43.9 495.7,33.2 527.7,26.1 559.7,19.0 591.7,15.5 627.4,-3.0 659.4,-3.0 659.4,224.7 638.0,224.7 616.7,228.2 595.3,228.2 573.9,235.3 552.6,238.9 531.3,246.0 509.9,253.1 488.6,260.1 470.8,270.8 449.4,281.4 431.6,292.0 413.8,302.7 396.0,316.8 381.8,331.0 363.9,345.2 349.7,362.9 335.5,377.1"/>
+        </svg>
+      </button>
+    </section>
+    <div class="as-summary counts">
+      <div class="summary-title">
+        <h4>Dataset size</h4>
+        <button class="part source" data-title="Dataset size" aria-label="Enlarge dataset size from Figure 4" title="View in Figure 4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
+          <img src="audio-switch/crops/statistics.png" width="1030" height="310" alt="370 cases, 610 WAV files and 930 registered trials.">
+        </button>
+      </div>
+      <div class="numbers">
+        <button class="fact violet" data-note="280 task-driven cases and 90 concurrent QA cases.">
+          <svg class="art layers" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="as-lower" x2=".9" y2=".75"><stop stop-color="#a67bff"/><stop offset="1" stop-color="#5928ca"/></linearGradient>
+              <linearGradient id="as-upper" x2=".72" y2="1"><stop stop-color="#e1d3ff"/><stop offset="1" stop-color="#8850fa"/></linearGradient>
+              <path id="as-sheet" d="M3 15q0-1.5 2-2.6L21.3 4a6 6 0 0 1 5.4 0L43 12.4q4 2.5 0 5.1l-16.3 8.4a6 6 0 0 1-5.4 0L5 17.5Q3 16.5 3 15Z"/>
+            </defs>
+            <use href="#as-sheet" y="17" fill="url(#as-lower)"/>
+            <use href="#as-sheet" y="9" fill="url(#as-lower)" stroke="white" stroke-width="1.3"/>
+            <g><use href="#as-sheet" fill="url(#as-upper)" stroke="#fff"/>
+            <path d="m17 14 7-3.6 7 3.6-7 3.7Z" fill="#fff" opacity=".88"/></g>
+          </svg>
+          <strong>370</strong><span>Cases</span>
+        </button>
+        <button class="fact teal" data-note="Each WAV file contains one spoken user turn.">
+          <svg class="art soundbars" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><linearGradient id="as-wave" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0 4) scale(40)"><stop stop-color="#4ce3c9"/><stop offset=".55" stop-color="#0ebaac"/><stop offset="1" stop-color="#087485"/></linearGradient></defs>
+            <g stroke="url(#as-wave)" stroke-width="4.6" stroke-linecap="round">
+              <path d="M4 21v6M44 21v6"/><path d="M10.7 15v18M37.3 16v16"/><path d="M17.3 6v36"/><path d="M24 13v22"/><path d="M30.7 9v30"/>
+            </g>
+          </svg>
+          <strong>610</strong><span>WAV<span class="long"> files</span><span class="short">s</span></span>
+        </button>
+        <button class="fact amber" data-note="Each method has 840 interaction trials and 90 QA trials.">
+          <svg class="art board" viewBox="0 0 48 48" aria-hidden="true">
+            <defs><linearGradient id="as-paper" x1=".3" x2=".76" y2="1"><stop stop-color="#ffda83"/><stop offset="1" stop-color="#ff8239"/></linearGradient></defs>
+            <rect x="7" y="6" width="34" height="39" rx="8" fill="url(#as-paper)"/>
+            <rect x="15" y="3" width="18" height="8" rx="4" fill="#ef7427" stroke="#fff" stroke-width="1.2"/>
+            <path d="M17 18h14M17 24h9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".95"/>
+            <g><circle cx="35" cy="35" r="10.5" fill="#f47624" stroke="#fff" stroke-width="2"/><path d="m30.8 35 3 3 5.8-6.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          </svg>
+          <strong>930</strong><span>Trials<span class="long"> / method</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="as-summary measures">
+      <div class="summary-title">
+        <h4>Evaluation metrics</h4>
+        <button class="part source" data-title="Evaluation metrics" aria-label="Enlarge evaluation metrics from Figure 4" title="View in Figure 4">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-6 6M4 14v6h6m-6 0 6-6"/></svg>
+          <img class="metrics" src="audio-switch/crops/metrics.png" width="1048" height="310" alt="Interaction success rate, qualified QA and speech–action separation.">
+        </button>
+      </div>
+      <div class="measure-list">
+        <button class="fact violet" data-note="The robot must take the authorized action at the right time.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5M12 7a5 5 0 1 0 5 5M12 12l5.5-5.5"/><path d="m16.5 7.5.5-3L20 2v2h2l-2.5 3Z" fill="currentColor"/></svg>
+          Interaction SR<small>840 trials</small>
+        </button>
+        <button class="fact teal" data-note="An accurate, timely spoken answer must leave the active task unchanged.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 11.5a8.8 8.8 0 0 1-12 8.2L3 21l1.3-5.2a8.8 8.8 0 1 1 16.5-4.3Z"/><path d="m8.6 11.6 2.2 2.2 4.8-5"/></svg>
+          Qualified QA<small>90 trials</small>
+        </button>
+        <button class="fact amber" data-note="In 24 of the 840 interaction trials, speech must stop or change while the arm keeps moving.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h2l2-4 3 9 3-8 2.5 5H21M3 17h18m-4-4 4 4-4 4"/></svg>
+          Speech–action separation<small>24<span> of 840</span></small>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="examples">
+    <div class="as-heading"><h4>Interaction types</h4><span>Click any panel to enlarge</span></div>
+    <div class="gallery">
+      <button class="part" data-case="execution" data-title="Spoken execution"><img src="audio-switch/crops/execution.png" width="1168" height="708" alt="Spoken execution. Put the bowl on the stove. Accept the task and execute."></button>
+      <button class="part" data-title="Concurrent QA"><img src="audio-switch/crops/qa.png" width="1168" height="708" alt="Concurrent QA. What’s in the bowl? Answer the question while continuing the task."></button>
+      <button class="part" data-case="deferred" data-title="Deferred execution"><img src="audio-switch/crops/deferred.png" width="1168" height="708" alt="Deferred execution. When the bowl is down, turn on the stove. Finish the current task, then run the queued task once."></button>
+      <button class="part" data-case="non-command" data-title="Non-command handling"><img src="audio-switch/crops/non-command.png" width="1168" height="708" alt="Non-command handling. Don’t stop. Continue the same task without pausing."></button>
+      <button class="part" data-case="reference" data-title="Contextual reference"><img class="reference" src="audio-switch/crops/reference.png" width="1168" height="974" alt="Contextual reference. Put it on the stove instead. Resolve it to the bowl and update the destination."></button>
+      <button class="part" data-case="clarify" data-title="Clarify and confirm"><img src="audio-switch/crops/clarify.png" width="1168" height="974" alt="Clarify and confirm. Put something on top of the cabinet. Ask which object, then act on the clarified request."></button>
+      <button class="part" data-case="pause" data-title="Pause and resume"><img src="audio-switch/crops/pause.png" width="1168" height="974" alt="Pause and resume. Pause the robot, then resume the same task when asked."></button>
+      <button class="part" data-case="revision" data-title="Goal revision"><img src="audio-switch/crops/revision.png" width="1168" height="974" alt="Goal revision. Stop. Please put the bowl on the plate. Pause motion and switch the goal."></button>
+    </div>
+  </section>
+  <dialog aria-label="Figure 4 detail">
+    <div class="viewer">
+      <div class="as-stage"></div>
+      <div class="controls">
+        <button class="previous" aria-label="Previous panel">←</button>
+        <span aria-live="polite"></span>
+        <button class="next" aria-label="Next panel">→</button>
+        <button class="close" aria-label="Close" autofocus>×</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<a class="link" href="#results">Explore the experimental results →</a>
+</div></section>
+
+<section class="band" id="method"><div class="w">
+<div class="sec"><span class="n">02</span><h2>Method</h2></div>
+<figure id="construction" class="paper-panel">
+  <button class="e-open" data-tilt data-no-fx aria-label="View the data construction figure at full size"><img src="rsi/assets/pipeline.png" width="2568" height="834" alt="A revision case goes through a non-reset rollout and quality filtering. Execution evidence feeds back into the collector through RSI."></button>
+  <figcaption><span><b>Fig. 5a</b> &nbsp; Data Construction</span><button class="e-open">View full size &nbsp;↗</button></figcaption>
+</figure>
+<div id="e-collection"><rsi-tour id="rsi"><a href="rsi/assets/pipeline.png">View the data construction pipeline from Fig. 5a</a></rsi-tour></div>
+<div class="harness-heading"><span>Agent harness &nbsp; / &nbsp; Fig. 5b</span><h3>How SHINE handles a new instruction</h3></div>
+<p class="e-intro">When a request changes, SHINE keeps the physical scene intact. A versioned task manager, time-indexed scene memory and four agents guide the VLA through the revised task.</p>
+<figure id="harness" class="paper-panel">
+  <button class="e-open" data-tilt data-no-fx aria-label="View the complete SHINE Agent Harness figure at full size"><img src="replay/figure.png" width="3208" height="994" alt="SHINE Agent Harness. Speech and observations inform task management. Wording, planning, reference binding and VLA execution are followed by verification and recovery."></button>
+  <figcaption><span><b>Fig. 5b</b> &nbsp; SHINE Agent Harness</span><button class="e-open">View full size &nbsp;↗</button></figcaption>
+</figure>
+<dialog id="e-full"><div><strong>Fig. 5b · SHINE Agent Harness</strong><a href="replay/figure.png" target="_blank" rel="noopener">Open PNG ↗</a><button aria-label="Close figure">×</button></div><div class="paper-sheet"><img src="replay/figure.png" alt="SHINE Agent Harness"></div></dialog>
+</div>
+<div id="rollout" class="w">
+<div class="replay-modes" role="group" aria-label="Execution replays">
+  <button data-demo="trace" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M8 20l2-7m6 7-2-7M6 9l4 2m-1-6 7-2 2 4-7 3M17 7l2 4m-3 4-1-3 5-2 2 3"/><circle cx="7" cy="7" r="3"/><circle cx="12" cy="12" r="2.5"/></svg>Real robot</button>
+  <button data-demo="simulation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7ZM3 7l9 5 9-5m-9 5v10M7 4.5l9.5 5.1"/></svg>Simulation</button>
+</div>
+<div class="replay-pair">
+<div id="trace"></div>
+<div id="simulation" hidden></div>
+</div>
+<template id="trace-template"><link rel="stylesheet" href="replay/trace.css"><link rel="stylesheet" href="replay/real-extra.css">
+<div class="execution"><div class="lead">
+<div class="intro"><div class="label">Real-world · Object Restoration (Fig. 6)</div><h3>A new goal, mid-grasp.</h3><p>SHINE returns the held orange to its episode-start spot before placing the bowl on the plate.</p></div>
+<button class="jump" data-t="21.7"><span data-icon="forward"></span><span>Replay the switch</span></button></div>
 <section class="theatre" id="stage">
 <div class="director"><div class="left">
 <div class="screen" id="screen">
-<video id="film" preload="auto" playsinline poster="media/start.jpg" src="media/sony.mp4"></video>
-<canvas id="large" width="1280" height="720" hidden></canvas>
+<video id="film" preload="metadata" playsinline muted aria-label="Real-robot Object Restoration replay" src="replay/sony.mp4"></video>
+<video id="tracks" data-aux muted playsinline hidden preload="none" src="replay/rgbd.mp4"></video><span id="viewnote" hidden></span><canvas id="large" width="640" height="360" hidden></canvas>
 <div id="markup"><svg id="arrowpath" viewBox="0 0 960 540"><path id="direction" fill="none" stroke="#ffe6a7" stroke-width="3.5" stroke-dasharray="9 9"/></svg>
 <div class="pin" id="pinOrange"><b></b></div><div class="pin cyan right" id="pinBowl"><b></b></div><div class="pin refpoint" id="target"><b></b></div></div>
-<div id="hud"></div><div id="viewdock"><button data-cam="0" class="on">Sony</button><button data-cam="1" data-en="Scene">主视角</button><button data-cam="2" data-en="Wrist">腕部</button><button data-cam="3" data-en="Depth">深度</button><button data-cam="4">3D</button></div>
-<div class="camera"><span class="white"></span><span id="viewname">SONY α6400</span></div>
-<button id="restore" hidden><span data-icon="back"></span><span data-en="Back to Sony">返回现场</span></button>
+<div id="hud"></div><div id="viewdock"><button data-cam="0" class="on">RGB</button><button data-cam="3">Depth</button><button data-cam="4">3D</button></div>
+<div class="camera"><span class="white"></span><span id="viewname">Main RGB</span></div>
+<button id="restore" hidden><span data-icon="back"></span><span>Back to RGB</span></button>
 <button id="bigplay" aria-label="Play" data-icon="play"></button>
 <div id="cc" hidden></div>
 </div>
 <div class="transport">
 <div class="line"><div class="track"><div id="elapsed"></div></div><div id="marks"></div><input type="range" min="0" max="56" value="0" step=".01" id="time" aria-label="Time"><output id="hover" hidden></output></div>
 <div class="controls">
-<button id="prior" title="Previous phase" aria-label="Previous phase">❮</button><button id="play" aria-label="Play / Pause" data-icon="play"></button>
-<button id="after" title="Next phase" aria-label="Next phase">❯</button><button id="replay" aria-label="Replay" data-icon="again"></button><div class="num"><b id="clock">00:00</b><span> / 00:56</span></div>
-<div id="speeds"><button data-rate=".5">0.5×</button><button data-rate="1" class="on">1×</button><button data-rate="2">2×</button></div><span class="spacer"></span><button id="markswitch" class="on" title="Show / hide annotations" aria-label="Toggle annotations"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="2"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/></svg></button><button hidden id="rate">1×</button><button id="sound" aria-label="Mute" data-icon="audio"></button><button id="captions" aria-label="Subtitles">CC</button><button id="full" aria-label="Full screen" data-icon="full"></button>
+<button id="prior" title="Previous phase" aria-label="Previous phase" data-icon="prev"></button><button id="play" aria-label="Play / Pause" data-icon="play"></button>
+<button id="after" title="Next phase" aria-label="Next phase" data-icon="next"></button><button id="replay" aria-label="Replay" data-icon="again"></button><div class="num"><b id="clock">00:00</b><span> / 00:56</span></div>
+<div id="speeds"><button data-rate=".5">0.5×</button><button data-rate="1" class="on">1×</button><button data-rate="2">2×</button></div><span class="spacer"></span><button id="markswitch" class="on" title="Show / hide annotations" aria-label="Toggle annotations"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="2"/><path d="M10 0v5m0 10v5M0 10h5m10 0h5"/></svg></button><button id="rate" aria-label="Change speed">1×</button><button id="sound" aria-label="Mute" data-icon="audio"></button><button id="captions" aria-label="Subtitles">CC</button><button id="full" aria-label="Full screen" data-icon="full"></button>
 </div></div></div>
 <div class="phasebox"><div id="phases"></div><div id="phasekey"></div></div>
-<div id="stream"></div></div>
+<div id="stream" tabindex="0" aria-label="Execution events"></div>
+<button class="anchor" id="toCall"></button></div>
 <div class="dash">
-<section class="deck" id="task"><div class="decktop"><h3 data-en="Task manager">任务管理</h3><span id="version"></span></div><div id="taskline"></div><a href="#switchproof" id="cutline" hidden></a></section>
-<section class="deck" id="inp"><div class="decktop"><h3 data-en="VLA input">策略输入</h3><span id="callno"></span></div><div id="inputline"></div></section>
-<section class="deck" id="scene"><div class="decktop"><h3 data-en="Scene memory">场景记忆</h3><span id="revision"></span></div><div id="sceneline"></div></section>
-<section class="deck" id="rules"><div class="decktop"><h3 data-en="Revision contract">修订约束</h3><span id="score"></span></div><div id="checks"></div></section>
-</div></section>
-<p class="sub attribution" data-en="Real recording  ·  Sony annotations and 3D positions were reconstructed offline. The five subgoals ran from a fixed template, with one manual advance after the orange was released.">真机实录 · Sony 标记与三维位置由离线重建得到。五个子目标来自固定模板，放回橙子后有一次人工推进。</p>
-<section id="switchproof"></section><section id="harness"><div class="sectionTitle"><h2 data-en="Four roles, one timeline">四个角色的决策过程</h2><span class="sub" data-en="Select a role for its inputs and outputs. The roles organize the evidence. No four-agent LLM pipeline ran live.">选中角色查看输入与输出。四个角色用于整理证据，本次没有四个独立 Agent 在线运行。</span></div><div id="actors"></div></section><section id="proofdetail"></section><section id="detail"><div class="sectionTitle"><h2 data-en="Inside the rollout">执行细节</h2><span class="sub" data-en="Follow the playhead or choose a subgoal.">随播放同步，也可点击子目标跳转。</span></div>
-<aside>
-<div class="tabs"><button data-tab="plan" data-en="Subgoals">子目标</button><button data-tab="roles" data-en="Four roles">四个角色</button><button data-tab="policy" data-en="Policy inputs">策略输入</button></div>
-<div id="plan" class="pane"><div id="talk"></div><div class="split"><span class="mono">SUBGOALS</span><span class="mono" id="stepidx"></span></div><div id="steps"></div></div>
-<div id="roles" class="pane" hidden><div id="roleRow"></div><div id="roleText"></div></div>
-<div id="policy" class="pane" hidden><div id="policyText"></div></div>
-</aside></section>
-<div id="mini" hidden><button id="miniplay" data-icon="play" aria-label="Play / Pause"></button><span id="minitime" class="num"></span><input type="range" min="0" max="56" value="0" step=".01" aria-label="Time" id="miniseek"><span id="minitext"></span><a href="#top" data-icon="up" aria-label="Top"></a></div>
-<section id="sense">
-<div class="sectionTitle"><h2 data-en="Robot perception">机器人视角</h2><span class="mono" id="sensorstamp"></span><span class="spacer"></span><span class="sub" data-en="Choose a view to expand it. Drag the cloud to rotate.">点画面切换主视图，拖动点云可旋转</span></div>
-<div class="views">
-<button data-view="1"><canvas id="rgb" width="640" height="360"></canvas><span><b data-en="Scene">主视角</b>RGB · 15 Hz</span></button>
-<button data-view="2"><canvas id="wrist" width="640" height="360"></canvas><span><b data-en="Wrist">腕部视角</b>RGB · 15 Hz</span></button>
-<button data-view="3"><canvas id="depth" width="640" height="360"></canvas><span><b data-en="Depth">连续深度</b><i class="scale"></i>7.5 Hz</span></button>
-<button data-view="4"><canvas id="cloud" width="640" height="360"></canvas><span><b data-en="Point cloud">彩色点云</b>3D · RGB-D</span></button>
+<section class="deck" id="task"><div class="decktop"><h3>Task manager</h3><span id="version"></span></div><div id="taskline"></div><span id="cutline" hidden>Versioned Task Manager · stale action queue cleared</span></section>
+<section class="deck" id="inp"><div class="decktop"><h3>VLA input</h3><span id="callno"></span></div><div id="inputline"></div></section>
+<section class="deck" id="scene"><div class="decktop"><h3>Scene memory</h3><span id="revision"></span></div><div class="mem-tabs" id="memtabs"></div><div id="sceneline" class="mem-list"></div></section>
+<section class="deck" id="rules"><div class="decktop"><h3>Revision contract</h3><span id="score"></span></div><div class="contract-bar"><i id="contractFill" style="width:0%"></i></div><div id="checks"></div></section>
+</div></section></div>
+<div class="real-extra">
+<section id="telemetry" class="deck"><div class="decktop"><h3>Robot state</h3><span id="sample"></span></div>
+<div class="telegrid"><div id="pose"></div><div><div class="plot-title"><span>End-effector Z &amp; grasp intervals</span><strong id="width"></strong></div><canvas id="plot" width="960" height="140" aria-label="End-effector height and gripper state over the rollout"></canvas></div><div id="values"></div></div>
+<div id="clocks"></div>
+<div class="stepbar"><div id="commands"></div><div><button id="stepBack" aria-label="Previous control tick">‹ Tick</button><button id="stepNext" aria-label="Next control tick">Tick ›</button></div></div></section>
+<section class="inspect"><div class="decktop"><h3>Agent calls</h3><span>Qwen-Omni + Qwen3.8-27B · 4 roles · 9 calls</span></div>
+<div id="calls"></div><div class="deck" id="reader">
+<div id="decision"></div><div class="switches" id="r-switches"></div>
+<div id="detail" tabindex="0"></div></div>
+<div class="inspect-foot"><button id="toVideo" class="anchor">↑ Back to replay</button>
+<details class="tech-notes"><summary>Technical notes &amp; sensor guide</summary><p>Real-robot rollout on Franka Research 3 (Object Restoration, Fig. 6). Because the real-robot trial runs end-to-end online from the initial command, the 9 agent calls span both Task v1 (Calls 01–03) and Task v2 after the mid-grasp revision (Calls 04–09). Synchronous 15 Hz control executes 16-step action chunks from π0.5 (median RTT ≈ 105 ms); at 25.98 s, Versioned Task Manager invalidates the remaining 12/16 actions of Block #17 and dispatches Block #18 for restoration.</p><p>Time-indexed scene memory stores object landmarks in the 224 × 224 main-camera grid (⟨y, x⟩ pixels) alongside calibrated RGB-D coordinates. Reference Binder retrieves episode-start orange ⟨159, 103⟩ and returns the orange within ≈ 6.3 mm before grasping the blue bowl.</p></details></div></section>
 </div>
-<video id="tracks" muted playsinline preload="auto" src="media/rgbd.mp4" hidden></video>
-<p class="sub" id="sensorNote" data-en="Offline RGB-D projection. Red is near (0.3 m), blue is far (1.3 m). Black indicates missing depth. Robot views hold their last frame after 51.6 s.">深度离线对齐至彩色画面，红近（0.3 m）、蓝远（1.3 m），黑色表示无深度。51.6 秒后机器人视角停在末帧。</p></section>
-<section id="memory">
-<div class="sectionTitle"><h2 data-en="Scene memory">场景记忆</h2><span class="mono tag" data-en="OFFLINE RECONSTRUCTION">离线重建</span><span class="spacer"></span><div id="obj"><button data-obj="orange" data-en="Orange">橙子</button><button data-obj="bowl" data-en="Bowl">蓝碗</button></div></div>
-<div class="memgrid" id="memgrid"></div>
-<div id="meminfo"></div><p class="sub" data-en="Qwen3.8-Max locates the visible surface in each keyframe. XYZ is estimated from depth in the scene camera frame, in metres. This replay does not establish exact placement error or online memory access.">Qwen3.8-Max 离线定位可见表面，深度反投影得到主相机坐标 XYZ（米）。这些点不能证明精确归位误差，也没有作为在线策略输入。</p>
-<details id="memdetail"><summary data-en="Browse all 23 memory snapshots">逐帧查看 23 份记忆快照</summary><div id="memreview"></div></details>
+</template>
+</div>
 </section>
-<section id="trace">
-<div class="sectionTitle"><h2 data-en="Execution evidence">执行证据</h2><span class="mono tag">E1 · STEP 4000</span><span class="spacer"></span><span class="sub" data-en="Select any point to seek">点击曲线定位到对应画面</span></div>
-<div class="chartcard"><div id="reads"></div><div class="graph"><svg id="graph" viewBox="0 0 1100 165" preserveAspectRatio="none"></svg><div id="cursor"></div></div><div id="legend"></div></div>
-<div class="sectionTitle"><h2 data-en="The switch, step by step">切换过程</h2><span class="spacer"></span><span class="sub" data-en="Video time · select a row to replay">按视频时间排列，点选事件可回看</span></div>
-<div id="logs"></div>
-<details><summary data-en="Recording details & limitations">录制信息与证据边界</summary><div id="notes"></div></details>
+
+<section class="band" id="results" aria-labelledby="rs-heading">
+  <div class="w">
+    <div class="sec">
+      <span class="n">03</span><h2 id="rs-heading">Results</h2>
+      <div class="rs-controls">
+        <button type="button" class="rs-prev" aria-label="Previous finding"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <span class="rs-count"></span>
+        <button type="button" class="rs-next" aria-label="Next finding"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="rs-tabs" role="tablist" aria-label="Experimental findings"></div>
+    <div class="rs-panel" id="rs-panel" role="tabpanel">
+      <div class="rs-header">
+        <h3 class="rs-title" aria-live="polite"></h3>
+        <div class="rs-key">
+          <span class="rs-metric"></span>
+          <span><i class="rs-base"></i><b class="rs-base-name"></b></span>
+          <span><i class="rs-shine"></i>SHINE</span>
+        </div>
+      </div>
+      <div class="rs-context">
+        <div class="rs-summary"></div>
+        <details class="rs-settings"><summary>Baseline and SHINE configurations</summary><div class="rs-config"></div></details>
+      </div>
+      <div class="rs-chart" role="group" aria-label="Success rates and gains in percentage points"></div>
+      <div class="rs-info">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/></svg>
+        <p class="rs-note" aria-live="polite"></p>
+      </div>
+      <details class="rs-values" hidden><summary>All reported metrics for this comparison</summary><div class="rs-data"></div></details>
+    </div>
+  </div>
 </section>
-<footer><b>SHINE</b> <span class="mono">E1 &nbsp;·&nbsp; 2026–12–15 &nbsp; / &nbsp; 00:16:13</span><a href="#top" data-en="Back to top ↑">回到顶部 ↑</a></footer>
-</main>
-<script src="data.js"></script><script src="path.js"></script><script src="proof-data.js"></script><script src="proof.js"></script><script src="app.js"></script><script src="rollout.js"></script><script async src="media/clouds.js" onload="startCloud()"></script>
-</body></html>
+
+<section class="band alt" id="real-robot"><div class="w">
+  <div class="rr-top">
+    <div class="sec"><span class="n">04</span><h2>Real Robot</h2></div>
+    <div class="rr-groups" role="group" aria-label="Task category"></div>
+  </div>
+  <div class="rr-cases" role="group" aria-label="Select a task"></div>
+  <div class="rr-cinema">
+    <div id="rr-stage"></div>
+    <div class="rr-controls">
+      <button class="rr-play" aria-label="Play"></button>
+      <button class="rr-restart" aria-label="Restart" title="Restart"></button>
+      <time></time>
+      <input aria-label="Playback position" min="0" step=".05" type="range" value="0">
+      <button class="rr-audio"></button>
+      <select class="rr-speed" aria-label="Playback speed" title="Playback speed">
+        <option value="0.5">0.5×</option><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+      </select>
+      <button class="rr-shortcut" hidden></button>
+      <select class="rr-take" aria-label="Recording" title="Select recording" hidden></select>
+      <button class="rr-mode"></button>
+      <button class="rr-expand" aria-label="Full screen" title="Full screen"></button>
+    </div>
+  </div>
+  <details class="rr-script"><summary>Transcript &amp; action log</summary><div></div></details>
+  <div class="rr-results">
+    <h3>Real-robot evaluation</h3>
+    <p>The two models were filmed in separate runs. The tables report results from independent evaluation trials.</p>
+    <div class="rr-comparison">
+      <article>
+        <header><h4>Text-guided revisions</h4></header>
+        <p>5 tasks · 6 revision categories · 20 trials per category per method</p>
+        <div class="rr-toggle" role="group" aria-label="Text-guided success metric">
+          <button aria-pressed="true">Instruction SR</button><button aria-pressed="false">Target SR</button>
+        </div>
+        <div class="rr-summary" aria-live="polite"></div>
+        <div class="rr-bars"></div>
+        <p class="rr-def"></p>
+      </article>
+      <article>
+        <header><h4>Spoken interaction</h4></header>
+        <p>8 scenarios · 5 trials each · SHINE-π0.5</p>
+        <div class="rr-speech"><div><b>31/35</b>Requests handled</div><div><b>24/35</b>Goals reached</div><div><b>5/5</b>QA correct</div></div>
+        <table aria-label="Spoken successes out of five trials per scenario"><thead><tr><th>Scenario</th><th>Inter. / QA</th><th>Target</th><th>Instr.</th></tr></thead><tbody></tbody></table>
+        <p>QA is scored separately from the seven manipulation scenarios. A dash means no separate score was reported.</p>
+      </article>
+    </div>
+    <details class="rs-hardware"><summary>Robot setup and policy training</summary>
+      <p>Both policies observe the scene camera, wrist camera and robot state. Direct π0.5 receives the full revised instruction after 5,000 updates on 100 base-task demonstrations. SHINE-π0.5 uses another 5,000 updates with the original data and 120 switching demonstrations, sampled at a 1∶3 base-to-switch ratio. The harness supplies the current subgoal and grounding coordinates when applicable. See Appendix I.</p>
+    </details>
+  </div>
+</div></section>
+
+<section class="band" id="abstract"><div class="w">
+<div class="sec"><span class="n">05</span><h2>Abstract &amp; Citation</h2></div>
+<p>When users speak to revise ongoing tasks, however, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints. We introduce <strong>Talk2Switch</strong>, a benchmark comprising LIBERO-Goal-Switch for non-reset task switching and Audio-Switch for spoken interaction. We define Instruction Success Rate (Instr. SR), measuring whether the revised goal is achieved and all specified execution constraints are satisfied, and Interaction Success Rate (Inter. SR), measuring correct task-management actions or answers to spoken requests. We propose <strong>SHINE</strong> (Scene-memory Harness for Interaction and Non-reset Execution), an interactive agent harness whose wording, planning, verification, and recovery agents use role-specific prompts and shared time-indexed scene memory to guide a VLA executor. We further develop a recursive self-improvement (RSI) pipeline that refines demonstration collection through failure feedback, providing data to adapt the VLA executor to non-reset task switching. With a fine-tuned π0.5 executor, SHINE improves Instr. SR on LIBERO-Goal-Switch by 63.83 percentage points over the original π0.5 under direct execution. On Audio-Switch, SHINE improves Inter. SR by 41.19 percentage points over the ASR+Agent baseline.</p>
+<p class="cap discrepancy">This summary incorporates the correction in Appendix B.2 (lines 781–784). SHINE handled 805 of 840 interaction trials and ASR + Agent handled 459, a difference of 41.19 percentage points. Concurrent QA is reported separately.</p>
+
+<div id="bibtex" style="margin-top:28px">
+<div class="bib"><button class="copy" id="copyBtn" type="button">Copy</button><pre id="bibText">@article{fan2026speak,
+  title     = {Speak, Plan, Switch: A Benchmark and Interactive Agent
+               Harness for Acting on Evolving User Intent},
+  author    = {Fan, Geyi and Wang, Yuji and Su, Yi and Zhang, Tong and
+               Ma, Shilin and Lin, Mu and Zou, Peilang and Tang, Yansong},
+  year      = {2026}
+}</pre></div>
+<p class="cap">BibTeX citation for Talk2Switch &amp; SHINE.</p>
+</div>
+</div></section>
+
+<footer><div class="w">Talk2Switch / SHINE · Built on LIBERO and LIBERO-Plus scenes.</div></footer>
+
+<script src="recordings.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const comparisons=[
+ ['Goal-Switch','Instruction SR',9.74,73.57,'Table 1 · 1,540 LIBERO-Goal-Switch episodes. Direct π0.5 vs. SHINE with a π0.5 executor fine-tuned on 744 demonstrations.','lgs',2],
+ ['Audio-Switch','Interaction SR',54.64,95.83,'Appendix B.2 · 840 interaction trials. Oracle-assisted ASR + Agent vs. SHINE with the same π0.5 executor.','aud',2],
+ ['Real robot','Macro Instr. SR',24.2,60.0,'Table 5 · Text revisions. Direct π0.5 vs. SHINE-π0.5 across six categories, 20 trials per method per category.','real',1]
+];
+const chart=$('#coreBars');
+comparisons.forEach(([n,m,b,v,note,exp,dp],i)=>{
+ const a=document.createElement('a');
+ a.href=exp==='real'?'#real-robot':'#results';
+ a.innerHTML=`<b>${n}</b><small>${m}</small><span class="rate-pair">${b.toFixed(dp)}% <span>→</span> <strong>${v.toFixed(dp)}%</strong></span><span class="rate-bar" style="--before:${b}%;--after:${v}%"></span>`;
+ const highlight=()=>{[...chart.children].forEach(el=>el.classList.toggle('picked',el===a));$('#chartNote').textContent=note};
+ a.onmouseenter=a.onfocus=highlight;
+ if(exp!=='real')a.dataset.result=exp;
+ chart.append(a);if(!i)highlight()
+});
+$('#copyBtn').onclick=()=>{const b=$('#copyBtn');navigator.clipboard?.writeText($('#bibText').textContent).then(()=>b.textContent='Copied',()=>b.textContent='Select and copy');if(!navigator.clipboard){window.getSelection().selectAllChildren($('#bibText'));b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)};
+}
+</script>
+<script src="rsi/rsi.js"></script>
+<script src="replay/episode.js"></script>
+<script src="replay/real-extra-data.js"></script>
+<script src="replay/path.js"></script>
+<script src="replay/trace.js"></script>
+<script src="harness/trace.js"></script>
+<script src="replay/t3-data.js"></script>
+<script src="replay/simulation.js"></script>
+<script src="targets.js"></script>
+<script src="audio-levels.js"></script>
+<script src="waveform.js"></script>
+<script src="demo-tabs.js"></script>
+<script src="act.js"></script>
+<script src="goal-switch/tour.js"></script>
+<script src="audio-switch/audio.js"></script>
+<script src="real-robot/real.js"></script>
+<script src="videos/intro/data.js"></script>
+<script src="videos/intro/player.js"></script>
+<script src="demos.js"></script>
+<script src="brand/feedback.js"></script>
+</body>
+</html>
